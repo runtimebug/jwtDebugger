@@ -1,0 +1,116 @@
+.jwt-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.jwt-input-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jwt-input-label label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+}
+
+.jwt-input-valid {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--green);
+}
+
+.jwt-input-wrapper {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jwt-input-wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.jwt-input-wrapper--error {
+  border-color: var(--red);
+}
+
+.jwt-input-wrapper--error:focus-within {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px var(--red-glow);
+}
+
+.jwt-input-textarea {
+  width: 100%;
+  padding: 1rem;
+  padding-right: 2.5rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  resize: none;
+  word-break: break-all;
+}
+
+.jwt-input-textarea::placeholder {
+  color: var(--fg-dim);
+}
+
+.jwt-input-clear {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--fg-muted);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.jwt-input-clear:hover {
+  color: var(--fg);
+  border-color: var(--border-hover);
+  background: var(--bg);
+}
+
+.jwt-input-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.jwt-input-error {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jwt-input-error-part {
+  background: var(--red-dim);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

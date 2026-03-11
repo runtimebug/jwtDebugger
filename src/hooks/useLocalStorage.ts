@@ -1,0 +1,33 @@
+import { useState, useCallback } from "react";
+
+/**
+ * A hook that syncs state to localStorage.
+ * Falls back to the initial value if localStorage is unavailable or corrupt.
+ */
+export function useLocalStorage<T>(key: string, initialValue: T) {
+  const [storedValue, setStoredValue] = useState<T>(() => {
+    try {
+      const item = localStorage.getItem(key);
+      return item ? (JSON.parse(item) as T) : initialValue;
+    } catch {
+      return initialValue;
+    }
+  });
+
+  const setValue = useCallback(
+    (value: T | ((prev: T) => T)) => {
+      setStoredValue((prev) => {
+        const nextValue = value instanceof Function ? value(prev) : value;
+        try {
+          localStorage.setItem(key, JSON.stringify(nextValue));
+        } catch {
+          // Storage full or unavailable — state still updates in memory
+        }
+        return nextValue;
+      });
+    },
+    [key]
+  );
+
+  return [storedValue, setValue] as const;
+}

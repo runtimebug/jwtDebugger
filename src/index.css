@@ -1,0 +1,230 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code", monospace;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg: #0c0e12;
+  --bg-raised: #10131a;
+  --surface: #151820;
+  --surface-hover: #1a1e28;
+  --border: #232836;
+  --border-hover: #353b4d;
+
+  --fg: #e2e4ea;
+  --fg-muted: #9198a8;
+  --fg-dim: #545c6e;
+
+  --accent: #36d6b5;
+  --accent-dim: rgba(54, 214, 181, 0.1);
+  --accent-glow: rgba(54, 214, 181, 0.12);
+
+  --green: #4ade80;
+  --green-dim: rgba(74, 222, 128, 0.08);
+  --green-border: rgba(74, 222, 128, 0.15);
+
+  --red: #f87171;
+  --red-dim: rgba(248, 113, 113, 0.08);
+  --red-glow: rgba(248, 113, 113, 0.12);
+  --red-border: rgba(248, 113, 113, 0.2);
+  --red-surface: rgba(248, 113, 113, 0.04);
+
+  --orange: #fb923c;
+
+  --purple: #a78bfa;
+  --purple-dim: rgba(167, 139, 250, 0.1);
+
+  --grid-opacity: 0.3;
+  --shadow-strength: 0.2;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg: #f7f8fa;
+  --bg-raised: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f0f1f4;
+  --border: #d8dbe3;
+  --border-hover: #b8bcc8;
+
+  --fg: #1a1d26;
+  --fg-muted: #5c6274;
+  --fg-dim: #8b91a3;
+
+  --accent: #0e9f82;
+  --accent-dim: rgba(14, 159, 130, 0.08);
+  --accent-glow: rgba(14, 159, 130, 0.12);
+
+  --green: #16a34a;
+  --green-dim: rgba(22, 163, 74, 0.07);
+  --green-border: rgba(22, 163, 74, 0.2);
+
+  --red: #dc2626;
+  --red-dim: rgba(220, 38, 38, 0.06);
+  --red-glow: rgba(220, 38, 38, 0.1);
+  --red-border: rgba(220, 38, 38, 0.2);
+  --red-surface: rgba(220, 38, 38, 0.03);
+
+  --orange: #ea580c;
+
+  --purple: #7c3aed;
+  --purple-dim: rgba(124, 58, 237, 0.08);
+
+  --grid-opacity: 0.15;
+  --shadow-strength: 0.08;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Subtle grid background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(54, 214, 181, 0.03) 0%, transparent 50%),
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 100% 100%, 60px 60px, 60px 60px;
+  opacity: var(--grid-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* App layout */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+  flex: 1;
+}
+
+/* Two-column decoder layout */
+.decoder-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.decoder-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.decoder-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 300px;
+}
+
+.decoder-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem;
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  min-height: 300px;
+}
+
+.app-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--fg-dim);
+  letter-spacing: 0.02em;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0.75rem 1rem 2rem;
+  }
+
+  .decoder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .decoder-left {
+    position: static;
+  }
+}
